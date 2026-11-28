@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f0e3">
+  <meta name="theme-color" content="#e8f6f0">
   <title>今天中午喝什么？</title>
   <style>
     :root {
       color-scheme: light;
       font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
-      color: #2e2523;
-      background: #f7f0e3;
-      --accent: #a83126;
-      --accent-shadow: #76251f;
-      --muted: #6b5b52;
-      --rule: #e1d2bf;
+      color: #193e38;
+      background: #e8f6f0;
+      --accent: #196b5d;
+      --accent-shadow: #10473e;
+      --muted: #4b6c62;
+      --rule: #b9d9cd;
       --ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
     }
 
@@ -54,9 +54,9 @@
       grid-area: machine;
       align-self: center;
       overflow: hidden;
-      border: 1px solid #372b43;
+      border: 1px solid #28504c;
       border-radius: 2rem;
-      background: radial-gradient(ellipse at 51% 40%, #554264, #31273f 59%, #221c30);
+      background: radial-gradient(ellipse at 51% 40%, #466f69, #2b514d 59%, #1d3538);
       box-shadow: 0 1.2rem 3rem -1.6rem #30203380;
       animation: arrive 470ms var(--ease-out) both;
     }
@@ -94,7 +94,7 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       padding: 0.25rem;
       border-radius: 0.9rem;
-      background: #eae0d1;
+      background: #d1eade;
     }
 
     .choices::before {
@@ -102,7 +102,7 @@
       inset: 0.25rem auto 0.25rem 0.25rem;
       width: calc((100% - 0.5rem) / 4);
       border-radius: 0.68rem;
-      background: #fffbf4;
+      background: #f5fff9;
       box-shadow: 0 1px 3px #50342122;
       content: "";
       transform: translateX(calc(var(--selected, 0) * 100%));
@@ -122,8 +122,8 @@
       transition: color 150ms ease;
     }
 
-    .choices input:checked + span { color: #352820; font-weight: 700; }
-    .choices input:focus-visible + span, button:focus-visible {
+    .choices input:checked + span { color: #183e37; font-weight: 700; }
+    .choices input:focus-visible + span, button:focus-visible, .save-card:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
     }
@@ -138,9 +138,9 @@
       min-height: 3.4rem;
       margin-top: 1.1rem;
       padding: 0.75rem 1rem;
-      border: 1px solid #a32e25;
+      border: 1px solid #176958;
       border-radius: 0.9rem;
-      background: linear-gradient(#bb4433, #a43126);
+      background: linear-gradient(#257867, #196354);
       box-shadow: inset 0 1px #ffffff45, 0 4px var(--accent-shadow);
       color: #fffaf1;
       font: inherit;
@@ -182,11 +182,32 @@
     #choice { margin: 0; color: var(--muted); font-size: 0.9375rem; }
     [data-phase="result"] .result::before { background: var(--ball-color, #b5a290); }
     [data-phase="result"] #choice {
-      color: #2e2523;
+      color: #193e38;
       font-size: 1.35rem;
       font-weight: 790;
       animation: reveal 240ms var(--ease-out) both;
     }
+
+    .save-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 2.75rem;
+      padding: 0.4rem 0.8rem;
+      border: 1px solid #a1c8bc;
+      border-radius: 0.65rem;
+      background: #f5fff9;
+      color: #205d51;
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .save-card[aria-disabled="true"] { background: transparent; cursor: default; opacity: 0.66; }
+    .save-card[href]:hover { background: #d6eee4; }
+    .save-card svg { width: 1rem; height: 1rem; }
 
     @keyframes arrive {
       from { opacity: 0; transform: translateY(7px); }
@@ -242,16 +263,16 @@
             <stop offset="1" stop-color="#876d9a" stop-opacity="0.2"/>
           </linearGradient>
           <linearGradient id="chassis" x2="0.2" y2="1">
-            <stop stop-color="#fbd99c"/>
-            <stop offset="0.27" stop-color="#e9a366"/>
-            <stop offset="0.78" stop-color="#a85449"/>
-            <stop offset="1" stop-color="#754048"/>
+            <stop stop-color="#d4f3e8"/>
+            <stop offset="0.27" stop-color="#98d2c1"/>
+            <stop offset="0.78" stop-color="#4d9b8e"/>
+            <stop offset="1" stop-color="#34675e"/>
           </linearGradient>
           <linearGradient id="trim" x2="0" y2="1">
-            <stop stop-color="#fff0c2"/>
-            <stop offset="0.26" stop-color="#f1b46d"/>
-            <stop offset="0.74" stop-color="#ac5746"/>
-            <stop offset="1" stop-color="#744052"/>
+            <stop stop-color="#f2fff6"/>
+            <stop offset="0.26" stop-color="#b7e3ce"/>
+            <stop offset="0.74" stop-color="#659b89"/>
+            <stop offset="1" stop-color="#486b65"/>
           </linearGradient>
           <linearGradient id="chute" x2="0" y2="1">
             <stop stop-color="#271725"/>
@@ -359,8 +380,44 @@
         <span class="result-label">抽签结果</span>
         <p id="choice" role="status" aria-atomic="true">等你抽一球</p>
       </div>
+      <a class="save-card" id="save-card" role="link" aria-disabled="true">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 3v9m-3-3 3 3 3-3M4 13v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3"/>
+        </svg>
+        保存饮品卡
+      </a>
     </form>
   </main>
+
+  <template id="drink-card">
+    <svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="card-title">
+      <title id="card-title">午间饮品卡</title>
+      <defs>
+        <linearGradient id="card-paper" x2="1" y2="1">
+          <stop stop-color="#f1fff7"/>
+          <stop offset="1" stop-color="#9ad7c5"/>
+        </linearGradient>
+        <radialGradient id="card-gloss" cx="32%" cy="24%" r="78%">
+          <stop stop-color="#fff" stop-opacity=".78"/>
+          <stop offset=".5" stop-color="#fff" stop-opacity=".12"/>
+          <stop offset="1" stop-color="#18373b" stop-opacity=".28"/>
+        </radialGradient>
+      </defs>
+      <rect width="640" height="400" rx="28" fill="url(#card-paper)"/>
+      <rect x="18" y="18" width="604" height="364" rx="18" fill="none" stroke="#559687" stroke-opacity=".52"/>
+      <path d="M44 305h552m-552 11h552" stroke="#478b7b" stroke-opacity=".28"/>
+      <circle cx="504" cy="197" r="92" fill="none" stroke="#639e90" stroke-opacity=".56"/>
+      <circle cx="504" cy="197" r="73" fill="none" stroke="#f5fffb" stroke-opacity=".8"/>
+      <ellipse cx="504" cy="254" rx="43" ry="9" fill="#1b5549" opacity=".17"/>
+      <circle data-card-ball cx="504" cy="196" r="52"/>
+      <circle cx="504" cy="196" r="52" fill="url(#card-gloss)"/>
+      <ellipse cx="488" cy="174" rx="15" ry="7" transform="rotate(-24 488 174)" fill="#fff" opacity=".55"/>
+      <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#193e38">
+        <text x="48" y="151" font-size="23" font-weight="650">午间饮品</text>
+        <text data-card-name x="48" y="223" font-size="52" font-weight="800"></text>
+      </g>
+    </svg>
+  </template>
 
   <script>
     const menus = {
@@ -375,6 +432,8 @@
     const draw = document.querySelector("#draw");
     const drawLabel = document.querySelector("#draw-label");
     const choice = document.querySelector("#choice");
+    const saveCard = document.querySelector("#save-card");
+    const cardTemplate = document.querySelector("#drink-card");
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
     const chamber = { x: 300, y: 199 };
@@ -461,6 +520,22 @@
       return items[Math.floor(Math.random() * items.length)];
     }
 
+    function clearDrinkCard() {
+      saveCard.removeAttribute("href");
+      saveCard.removeAttribute("download");
+      saveCard.setAttribute("aria-disabled", "true");
+    }
+
+    function prepareDrinkCard(drink, ballColor) {
+      const card = cardTemplate.content.firstElementChild.cloneNode(true);
+      card.querySelector("[data-card-name]").textContent = drink;
+      card.querySelector("[data-card-ball]").setAttribute("fill", ballColor);
+      const svg = new XMLSerializer().serializeToString(card);
+      saveCard.href = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      saveCard.download = "午间饮品-" + drink + ".svg";
+      saveCard.removeAttribute("aria-disabled");
+    }
+
     filters.addEventListener("change", (event) => {
       const index = Array.from(picker.elements.category).indexOf(event.target);
       choices.style.setProperty("--selected", index);
@@ -469,6 +544,7 @@
       lunch.dataset.phase = "idle";
       choice.textContent = "等你抽一球";
       drawLabel.textContent = "抽一球";
+      clearDrinkCard();
     });
 
     picker.addEventListener("submit", async (event) => {
@@ -488,6 +564,7 @@
       lunch.dataset.phase = "mixing";
       drawLabel.textContent = "抽签中…";
       choice.textContent = "彩球正在翻滚";
+      clearDrinkCard();
 
       if (reduceMotion.matches) {
         balls.forEach((ball, index) => place(ball, destinations[index]));
@@ -510,6 +587,7 @@
       lunch.dataset.phase = "result";
       choice.textContent = drink;
       drawLabel.textContent = "再抽一球";
+      prepareDrinkCard(drink, winner.element.dataset.ball);
       draw.removeAttribute("aria-disabled");
       filters.disabled = false;
     });
