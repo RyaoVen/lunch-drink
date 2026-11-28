@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "hub": "LCYLYM/pass-the-fire",
+ "seed": "lunch-pick",
+ "base": "R-001",
+ "kind": "remix",
+ "follows": "R-001 的 MIT 许可与 SVG 七色球动画",
+ "license": "MIT",
+ "source": {
+  "repo_url": "https://github.com/RyaoVen/lunch-drink",
+  "commit": "00773bc",
+  "branch": "main"
+ },
+ "title": "七色球改抽午间饮品",
+ "by": "RyaoVen",
+ "fills": "今天中午喝什么？",
+ "id": null
+}
